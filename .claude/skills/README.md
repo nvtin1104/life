@@ -1,33 +1,27 @@
-# Skills: Chi tiêu & Bữa ăn (Google Sheets)
+# Skills: Chi tiêu (Google Sheets)
 
-Bộ skill cho Claude Code để ghi chi tiêu hằng ngày, tính chi phí + dinh dưỡng từng bữa ăn, lưu vào Google Sheets qua MCP.
+Bộ skill cho Claude Code để ghi chi tiêu hằng ngày và thống kê, lưu vào Google Sheets qua MCP.
 
 ```
 .claude/skills/
 ├── README.md                      ← file này
 ├── _shared/                       ← dùng chung (không phải skill)
-│   ├── config.json                  spreadsheet_id, tên sheet, ngân sách, mục tiêu calo
-│   ├── schema.md                    cột của 3 sheet + công thức thống kê + logic phân bổ
+│   ├── config.json                  spreadsheet_id, tên sheet, ngân sách
+│   ├── schema.md                    cột của 3 sheet + công thức thống kê
 │   └── conventions.md               tool MCP, quy trình ghi, ID, đọc ngày/số tiền, ảnh
 ├── thiet-lap-sheet/               ← tạo spreadsheet 3 sheet + công thức (chạy 1 lần)
 ├── ghi-chi-tieu/                  ← ghi chi tiêu từ text / ảnh hóa đơn / chuyển khoản
 │   └── references/doc-anh-chi-tieu.md
-├── ghi-bua-an/                    ← ghi bữa ăn, chia chi phí, ước lượng dinh dưỡng
-│   └── references/
-│       ├── phan-bo-chi-phi.md
-│       └── dinh-duong-vn.md
-└── thong-ke-chi-tieu/             ← báo cáo tổng / theo tháng / ăn uống / kho
+└── thong-ke-chi-tieu/             ← báo cáo tổng / theo tháng / số dư ví
 ```
 
 ## 3 sheet
 
 | Sheet | Nội dung |
 |---|---|
-| **ThongKe** | Tổng quan (tháng này, ngân sách, TB/bữa, kcal/ngày, tồn kho) + bảng theo tháng, theo danh mục × tháng, bữa ăn theo tháng — toàn công thức, tự cập nhật |
-| **ChiTieu** | Mỗi khoản chi / mỗi dòng hàng trong hóa đơn. Cột `Loại phân bổ`: `Trực tiếp` (= 1 bữa), `Kho` (nguyên liệu dùng dần), `Không` |
-| **BuaAn** | Mỗi bữa: món, hình thức, kcal/P/C/F, **chi phí phần mình** + cách tính |
-
-Cách chia chi phí bữa: ăn ngoài → chia theo số người; tự nấu → trừ lượng nguyên liệu trong Kho × đơn giá, chia theo số phần của mẻ nấu. Chi tiết ở `_shared/schema.md` mục 4.
+| **ThongKe** | Tổng quan (tháng này, ngân sách) + bảng theo danh mục, theo tháng — công thức, tự cập nhật |
+| **ChiTieu** | Mỗi khoản chi / mỗi dòng hàng trong hóa đơn |
+| **Vi** | Số dư từng ví + sổ nạp / rút |
 
 ## Cài Google Sheets MCP
 
@@ -48,15 +42,13 @@ claude mcp add google-sheets --scope user -e SERVICE_ACCOUNT_PATH=C:/Users/<you>
 
 ## Bắt đầu
 1. Nói: **"thiết lập sheet chi tiêu"** → Claude tạo spreadsheet, lưu ID vào `_shared/config.json`.
-2. (Tùy chọn) sửa `monthly_budget`, `daily_calorie_target` trong `config.json`.
+2. (Tùy chọn) sửa `monthly_budget` trong `config.json`.
 3. Dùng hằng ngày:
    - `sáng phở 45k, đổ xăng 60k`
    - *(gửi ảnh hóa đơn siêu thị)* `ghi giúp mình`
-   - `tối nấu cơm thịt kho trứng cho 2 người, dùng 300g ba chỉ, 4 quả trứng`
-   - *(gửi ảnh món ăn)* `bữa trưa nay, 55k`
-   - `tháng này tiêu bao nhiêu rồi?` · `trung bình 1 bữa hết bao nhiêu?` · `trong kho còn gì?`
+   - `rút 500k tiền mặt`
+   - `tháng này tiêu bao nhiêu rồi?` · `còn bao nhiêu tiền trong ví?`
 
 ## Ghi chú
 - Ảnh hóa đơn có thể lưu vào `data/receipts/YYYY-MM/` (cấu hình `receipts_dir`). Cân nhắc thêm `data/` vào `.gitignore` nếu không muốn commit ảnh.
 - Spreadsheet nên để locale `en_US` để công thức dùng dấu `,` (xem `thiet-lap-sheet/SKILL.md` → "Lưu ý locale").
-- Dinh dưỡng là **ước lượng** cho theo dõi cá nhân.

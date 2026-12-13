@@ -1,9 +1,9 @@
-# Quy ước chung cho các skill chi tiêu / bữa ăn
+# Quy ước chung cho các skill chi tiêu
 
 ## 1. Đọc config trước tiên
 Luôn đọc `.claude/skills/_shared/config.json`.
 - `spreadsheet_id` trống → dừng lại, chạy skill `thiet-lap-sheet` trước.
-- Tên sheet lấy từ `sheets.*` (mặc định `ThongKe`, `ChiTieu`, `BuaAn`).
+- Tên sheet lấy từ `sheets.*` (mặc định `ThongKe`, `ChiTieu`, `Vi`).
 
 ## 2. Google Sheets MCP — thao tác cần dùng
 Các skill viết theo **thao tác**, không phụ thuộc một server cụ thể. Bảng ánh xạ với server phổ biến `mcp-google-sheets` (xem README):
@@ -32,19 +32,18 @@ Các skill viết theo **thao tác**, không phụ thuộc một server cụ th�
 Nếu tên tool khác, tìm tool có chức năng tương đương (dùng `ToolSearch` với từ khóa `sheet`). Nếu không có tool Google Sheets nào → báo người dùng cấu hình MCP theo README, không giả vờ đã ghi.
 
 ## 3. Quy trình ghi dòng an toàn
-1. Đọc cột A của sheet đích (`ChiTieu!A:A` hoặc `BuaAn!A:A`) → tìm dòng trống kế tiếp `n` và ID lớn nhất trong ngày.
-2. Ghi đúng range `A{n}:Q{n}` (nhiều dòng: `A{n}:Q{n+k-1}`). **Không ghi vào cột formula** (ChiTieu R:T, BuaAn R).
+1. Đọc cột A của `ChiTieu` → tìm dòng trống kế tiếp `n` và ID lớn nhất trong ngày.
+2. Ghi đúng range `A{n}:Q{n}` (nhiều dòng: `A{n}:Q{n+k-1}`). **Không ghi vào cột formula** (ChiTieu R:T).
 3. Ô không có dữ liệu → chuỗi rỗng `""` (chỉ trong vùng A:Q).
 4. Sau khi ghi, đọc lại range vừa ghi để xác nhận, rồi báo kết quả ngắn gọn cho người dùng (ID + số tiền + danh mục).
 5. Khi sửa một dòng cũ: tìm theo ID ở cột A, chỉ cập nhật đúng ô cần sửa.
 
 ## 4. ID
-- Chi tiêu: `CT-YYMMDD-NN`, bữa ăn: `BA-YYMMDD-NN`, hóa đơn: `HD-YYMMDD-NN`.
+- Chi tiêu: `CT-YYMMDD-NN`, hóa đơn: `HD-YYMMDD-NN`.
 - `NN` = số thứ tự trong ngày, 2 chữ số, tăng dần từ ID lớn nhất đã có của ngày đó.
 
 ## 5. Ngày giờ (múi giờ `Asia/Ho_Chi_Minh`)
 - Không nói ngày → hôm nay. "hôm qua", "tối qua", "sáng nay", "thứ 2 tuần này", "15/11" (dd/mm, năm hiện tại) → quy về `yyyy-mm-dd`.
-- Bữa theo giờ nếu không nói rõ: trước 10:00 `Sáng`; 10:00–14:00 `Trưa`; 17:00–21:30 `Tối`; còn lại `Phụ`.
 
 ## 6. Đọc số tiền kiểu Việt Nam
 | Người dùng viết | Giá trị |

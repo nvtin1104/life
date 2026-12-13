@@ -4,18 +4,17 @@
   "sheet_ids": {
     "ThongKe": 0,
     "ChiTieu": 1,
-    "BuaAn": 2
+    "Vi": 1995758911
   },
-  "spreadsheet_title": "Chi tiêu & Bữa ăn",
+  "spreadsheet_title": "Chi tiêu",
   "sheets": {
     "summary": "ThongKe",
     "expenses": "ChiTieu",
-    "meals": "BuaAn"
+    "wallets": "Vi"
   },
   "timezone": "Asia/Ho_Chi_Minh",
   "currency": "VND",
   "default_payment_method": "Tiền mặt",
   "monthly_budget": 0,
-  "daily_calorie_target": 2000,
   "receipts_dir": "data/receipts"
 }
